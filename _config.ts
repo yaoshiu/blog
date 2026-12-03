@@ -90,7 +90,7 @@ const markdown = {
 };
 
 const site = lume({
-  location: new URL("https://fayash.me"),
+  location: new URL("https://faya.sh"),
 }, { markdown });
 
 site
