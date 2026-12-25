@@ -330,7 +330,15 @@ site
     },
   }))
   .use(sitemap())
-  .use(robots())
+  .use(robots({
+    disallow: [
+      "ClaudeBot",
+      "Claude-SearchBot",
+      "Claude-User",
+      "Claude-Web",
+      "anthropic-ai",
+    ],
+  }))
   .use(attributes())
   .process([".html"], (pages) => {
     for (const page of pages) {
