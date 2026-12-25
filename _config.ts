@@ -138,7 +138,15 @@ const markdown = {
         dark: zenbones.dark,
       },
       defaultColor: "light-dark()",
-      transformers: [shikiStyleToClass],
+      transformers: [
+        shikiStyleToClass,
+        {
+          pre(node) {
+            const lang = this.options.lang;
+            node.properties["data-lang"] = lang && lang !== "text" ? lang : "";
+          },
+        },
+      ],
     }),
   ],
 };

@@ -1099,7 +1099,7 @@
 }
 
 @layer prose {
-  /* Hand-crafted Technical Reading Sheet typography */
+  /* Hand-crafted Technical Reading Sheet with exposed Markdown syntax decorations */
   .prose {
     isolation: isolate;
     max-width: 68ch;
@@ -1107,7 +1107,7 @@
     line-height: 1.82;
     color: var(--color-paper-fg);
 
-    & > :first-child {
+    & > :first-child:not(pre.shiki) {
       margin-top: 0;
     }
 
@@ -1124,27 +1124,46 @@
       font-weight: 900;
       letter-spacing: -0.03em;
       line-height: 1.25;
+
+      &::before {
+        font-family: var(--font-mono);
+        font-size: 0.78em;
+        font-weight: 700;
+        opacity: 0.45;
+      }
     }
 
     & h2 {
       font-size: 1.5em;
       margin-top: 2em;
       margin-bottom: 0.85em;
+
+      &::before {
+        content: "## ";
+      }
     }
 
     & h3 {
       font-size: 1.25em;
       margin-top: 1.6em;
       margin-bottom: 0.6em;
+
+      &::before {
+        content: "### ";
+      }
     }
 
     & h4 {
       font-size: 1.05em;
       margin-top: 1.5em;
       margin-bottom: 0.5em;
+
+      &::before {
+        content: "#### ";
+      }
     }
 
-    & :is(h2, h3, h4) + * {
+    & :is(h2, h3, h4) + :not(pre.shiki) {
       margin-top: 0;
     }
 
@@ -1156,22 +1175,79 @@
       text-underline-offset: 3px;
       transition: background-color 70ms linear, color 70ms linear;
 
+      &::before,
+      &::after {
+        font-family: var(--font-mono);
+        font-size: 0.88em;
+        opacity: 0.45;
+      }
+
+      &::before {
+        content: "[";
+      }
+
+      &::after {
+        content: "]";
+      }
+
       &:hover {
         background-color: var(--color-paper-accent);
         color: var(--color-paper-accent-fg);
         text-decoration-color: transparent;
+
+        &::before,
+        &::after {
+          opacity: 0.75;
+        }
       }
     }
 
     & strong {
       font-weight: 700;
       color: var(--color-paper-fg);
+
+      &::before,
+      &::after {
+        content: "**";
+        font-family: var(--font-mono);
+        font-size: 0.78em;
+        font-weight: 400;
+        color: var(--color-paper-accent);
+        opacity: 0.42;
+      }
+    }
+
+    & em {
+      &::before,
+      &::after {
+        content: "*";
+        font-family: var(--font-mono);
+        font-style: normal;
+        font-size: 0.82em;
+        color: var(--color-paper-accent);
+        opacity: 0.42;
+      }
     }
 
     & hr {
       border: 0;
       border-top: 1px solid var(--color-paper-line);
       margin-block: 2.5em;
+      height: 0;
+      overflow: visible;
+      text-align: center;
+
+      &::after {
+        content: "---";
+        position: relative;
+        top: -0.75em;
+        padding-inline: 0.75rem;
+        background-color: var(--color-paper-bg);
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.15em;
+        color: var(--color-paper-muted);
+      }
     }
 
     & ul,
@@ -1182,10 +1258,19 @@
 
     & ul {
       list-style: disc;
+
+      & > li::marker {
+        content: "- ";
+        font-family: var(--font-mono);
+      }
     }
 
     & ol {
       list-style: decimal;
+
+      & > li::marker {
+        font-family: var(--font-mono);
+      }
     }
 
     & li {
@@ -1194,7 +1279,7 @@
 
       &::marker {
         color: var(--color-paper-accent);
-        font-weight: 600;
+        font-weight: 700;
       }
 
       & > :is(ul, ol) {
@@ -1207,11 +1292,23 @@
     }
 
     & blockquote {
+      position: relative;
       margin-block: 1.5em;
-      padding-left: 1.25rem;
-      border-left: 3px solid var(--color-paper-accent);
+      padding-left: 1.35rem;
+      border-left: 1.5px solid var(--color-paper-line);
       color: var(--color-paper-fg);
       font-style: normal;
+
+      &::before {
+        content: ">";
+        position: absolute;
+        left: 0.35rem;
+        top: 0;
+        font-family: var(--font-mono);
+        font-weight: 700;
+        color: var(--color-paper-accent);
+        opacity: 0.7;
+      }
     }
 
     & :not(pre) > code {
@@ -1219,23 +1316,44 @@
       font-size: 0.86em;
       font-weight: 500;
       color: var(--color-paper-accent);
-      padding: 0.12em 0.35em;
-      border: 1px solid var(--color-paper-line);
-      background-color: light-dark(#f3f6fd, #151513);
+
+      &::before,
+      &::after {
+        content: "`";
+        opacity: 0.5;
+        font-weight: 400;
+      }
     }
 
-    /* Shiki code blocks with Bold Diagonal Stripe Offset Shadow */
+    /* Shiki code blocks with floating ```language badge and Bold Diagonal Stripe Offset Shadow */
     & pre.shiki {
       position: relative;
       overflow: visible;
       border-radius: 0;
       border: 1.5px solid var(--color-paper-accent);
       box-shadow: none;
-      margin: 1.75rem 10px 2.5rem 0;
+      margin: 2.25rem 10px 2.5rem 0;
       padding: 0;
       font-family: var(--font-mono);
       font-size: 0.84rem;
       line-height: 1.65;
+
+      &::before {
+        content: "```" attr(data-lang);
+        position: absolute;
+        top: 0;
+        left: 0.85rem;
+        transform: translateY(-50%);
+        padding: 0.15rem 0.5rem;
+        border: 1.5px solid var(--color-paper-accent);
+        background-color: var(--color-paper-bg);
+        color: var(--color-paper-accent);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        line-height: 1.25;
+        letter-spacing: 0.02em;
+      }
 
       &::after {
         content: "";
@@ -1254,7 +1372,7 @@
       & > code {
         display: block;
         overflow-x: auto;
-        padding: 1.15rem 1.25rem;
+        padding: 1.35rem 1.25rem 1.15rem;
 
         &::-webkit-scrollbar {
           height: 10px;
