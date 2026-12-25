@@ -1,4 +1,5 @@
 layout: layouts/base.vto
+openGraphLayout: templates/og.tsx
 
 site: Fay Ash's Blog
 lang: en

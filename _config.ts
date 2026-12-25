@@ -3,6 +3,7 @@ import shiki from "@shikijs/markdown-it";
 import { transformerStyleToClass } from "@shikijs/transformers";
 import { Features } from "lume/deps/lightningcss.ts";
 import lume from "lume/mod.ts";
+import { read } from "lume/core/utils/read.ts";
 import attributes from "lume/plugins/attributes.ts";
 import checkUrls from "lume/plugins/check_urls.ts";
 import date from "lume/plugins/date.ts";
@@ -143,6 +144,98 @@ const markdown = {
   ],
 };
 
+const cjkFontCache = new Map<
+  string,
+  Promise<
+    Array<{
+      name: string;
+      data: ArrayBuffer;
+      weight: 400 | 900;
+      style: "normal";
+    }>
+  >
+>();
+
+function loadNotoSansSCSubset(segment: string) {
+  const cached = cjkFontCache.get(segment);
+  if (cached) {
+    return cached;
+  }
+
+  const pending = (async () => {
+    const cssUrl =
+      `https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;900&text=${
+        encodeURIComponent(segment)
+      }`;
+    const css = await fetch(cssUrl, {
+      headers: { "User-Agent": "curl/8.0" },
+    }).then((res) => res.text());
+
+    const matches = [
+      ...css.matchAll(
+        /font-weight:\s*(400|900);[\s\S]*?src:\s*url\((https:\/\/[^)]+)\)/g,
+      ),
+    ];
+
+    const fonts = await Promise.all(
+      matches.map(async (match) => {
+        const weight = Number(match[1]) as 400 | 900;
+        const data = await fetch(match[2]).then((res) => res.arrayBuffer());
+        return {
+          name: "Noto Sans SC",
+          data,
+          weight,
+          style: "normal" as const,
+        };
+      }),
+    );
+
+    return fonts;
+  })();
+
+  cjkFontCache.set(segment, pending);
+  return pending;
+}
+
+const ogFonts = [
+  {
+    name: "Inter",
+    weight: 400 as const,
+    style: "normal" as const,
+    data: (await read(
+      "https://cdn.jsdelivr.net/npm/@fontsource/inter@5/files/inter-latin-400-normal.woff",
+      true,
+    )).buffer as ArrayBuffer,
+  },
+  {
+    name: "Inter",
+    weight: 900 as const,
+    style: "normal" as const,
+    data: (await read(
+      "https://cdn.jsdelivr.net/npm/@fontsource/inter@5/files/inter-latin-900-normal.woff",
+      true,
+    )).buffer as ArrayBuffer,
+  },
+  {
+    name: "JetBrains Mono",
+    weight: 500 as const,
+    style: "normal" as const,
+    data: (await read(
+      "https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/files/jetbrains-mono-latin-500-normal.woff",
+      true,
+    )).buffer as ArrayBuffer,
+  },
+  {
+    name: "JetBrains Mono",
+    weight: 700 as const,
+    style: "normal" as const,
+    data: (await read(
+      "https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/files/jetbrains-mono-latin-700-normal.woff",
+      true,
+    )).buffer as ArrayBuffer,
+  },
+];
+
 const site = lume({
   location: new URL("https://faya.sh"),
 }, { markdown });
@@ -173,7 +266,19 @@ site
     },
   }))
   .use(sourceMaps())
-  .use(ogImages())
+  .use(ogImages({
+    options: {
+      width: 1200,
+      height: 630,
+      fonts: ogFonts,
+      loadAdditionalAsset: async (code: string, segment: string) => {
+        if (code === "emoji") {
+          return "";
+        }
+        return await loadNotoSansSCSubset(segment);
+      },
+    },
+  }))
   .use(favicon())
   .use(metas())
   .use(jsonLd())
