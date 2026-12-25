@@ -1,6 +1,7 @@
 ---
 title: How I Accidentally Reinvented Kernel
 description: An exploration of building a minimalist Fexpr-based Lisp interpreter in Haskell.
+date: 2026-04-02
 ---
 
 No, not an operating system, Kernel is a Lisp dialect, an implementation can be

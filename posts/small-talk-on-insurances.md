@@ -1,6 +1,7 @@
 ---
 title: 聊一聊最近对保险的看法
 description: 一些我在保险上的看法
+date: 2026-11-22
 lang: zh-CN
 ---
 
