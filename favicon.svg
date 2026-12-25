@@ -1,3 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#002FA7" />
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .bg {
+        fill: #ff4800;
+      }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" fill="#002fa7" />
 </svg>
