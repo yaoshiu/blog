@@ -29,12 +29,6 @@ interface EventDef<T extends BaseElement, K extends keyof HTMLElementEventMap> {
   method: (this: T, e: HTMLElementEventMap[K]) => void;
 }
 
-interface BoundListener {
-  element: Element | HTMLElement;
-  event: string;
-  handler: EventListener;
-}
-
 type Attr<T extends BaseElement> = Record<
   string,
   {
@@ -43,7 +37,7 @@ type Attr<T extends BaseElement> = Record<
   }
 >;
 
-const boundListeners = new WeakMap<BaseElement, BoundListener[]>();
+const listenerControllers = new WeakMap<BaseElement, AbortController>();
 
 function getAttrCache(instance: BaseElement): Map<string, unknown> {
   let m = attrCache.get(instance);
@@ -82,31 +76,27 @@ export abstract class BaseElement extends HTMLElement {
     const defs = toArray<EventDef<BaseElement, keyof HTMLElementEventMap>>(
       this.constructor[Symbol.metadata]?.[LISTENERS],
     );
-    const listeners: BoundListener[] = [];
-    for (const { selector, event, method } of defs) {
-      const handler = method.bind(this);
-      if (selector === undefined) {
-        this.shadowRoot.addEventListener(event, handler);
-        listeners.push({ element: this.shadowRoot.host, event, handler });
-      } else {
-        this.shadowRoot.querySelectorAll(selector).forEach((element) => {
-          element.addEventListener(event, handler);
-          listeners.push({ element, event, handler });
-        });
+    if (defs.length > 0) {
+      listenerControllers.get(this)?.abort();
+      const controller = new AbortController();
+      const { signal } = controller;
+      for (const { selector, event, method } of defs) {
+        const handler = method.bind(this);
+        if (selector === undefined) {
+          this.addEventListener(event, handler, { signal });
+        } else {
+          this.shadowRoot.querySelectorAll(selector).forEach((element) => {
+            element.addEventListener(event, handler, { signal });
+          });
+        }
       }
-    }
-    if (listeners.length > 0) {
-      boundListeners.set(this, listeners);
+      listenerControllers.set(this, controller);
     }
   }
 
   disconnectedCallback() {
-    const listeners = boundListeners.get(this);
-    if (listeners) {
-      for (const { element, event, handler } of listeners) {
-        element.removeEventListener(event, handler);
-      }
-    }
+    listenerControllers.get(this)?.abort();
+    listenerControllers.delete(this);
     this.destroy?.();
   }
 
