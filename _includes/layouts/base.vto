@@ -13,23 +13,18 @@
       href="/feed.rss"
     >
   </head>
-  <body
-    class="bg-background-0 font-sans text-text-0 min-h-screen flex flex-col"
-  >
-    <header style="view-transition-name: header">
+  <body class="font-sans antialiased min-h-screen flex flex-col">
+    <header class="site-header w-full" style="view-transition-name: header">
       {{ comp.header() }}
     </header>
-    <main class="p-4 w-full max-w-prose mx-auto flex-1">
+    <main class="w-full flex-1 flex flex-col">
       <!-- deno-fmt-ignore -->
       {{ comp native_router }}
       {{ content }}
       <!-- deno-fmt-ignore -->
       {{ /comp }}
     </main>
-    <footer
-      class="p-4 w-full max-w-prose mx-auto"
-      style="view-transition-name: footer"
-    >
+    <footer class="site-footer w-full" style="view-transition-name: footer">
       {{ comp.footer() }}
     </footer>
     {{ comp.scroll_top() }}

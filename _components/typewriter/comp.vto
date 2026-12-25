@@ -1,5 +1,5 @@
 <type-writer
-  class="text-xl font-handwrite"
+  class="inline-block"
   {{
     {
       text: text.join("|"),
@@ -11,7 +11,8 @@
   }}
 >
   <template shadowrootmode="open">
-    <span class="text whitespace-pre"></span>
-    <span class="animate-blink border-l border-text-0"></span>
+    <span class="text whitespace-pre"></span><span
+      class="inline-block w-[0.42em] h-[0.84em] ml-[0.12em] align-[-0.06em] bg-flood-strong animate-blink"
+    ></span>
   </template>
 </type-writer>

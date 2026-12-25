@@ -29,48 +29,102 @@ import { toKebab } from "@/lib/utils.ts";
 
 const shikiStyleToClass = transformerStyleToClass();
 
-// Zenbones is not bundled with Shiki, so define its restrained palette here.
+// Zenbones is not bundled with Shiki, so define its restrained cold palette here.
 const zenbones = {
   light: {
     name: "zenbones-light",
     type: "light",
     colors: {
-      "editor.background": "#f0ede5",
-      "editor.foreground": "#41403b",
-      "editorLineNumber.foreground": "#a6a39b",
-      "editor.selectionBackground": "#d9d5ca",
+      "editor.background": "#f6f8fd",
+      "editor.foreground": "#162040",
+      "editorLineNumber.foreground": "#8794b8",
+      "editor.selectionBackground": "#d6e0ff",
     },
     tokenColors: [
-      { scope: ["comment", "punctuation.definition.comment"], settings: { foreground: "#9a978f", fontStyle: "italic" } },
-      { scope: ["keyword", "storage", "storage.type", "keyword.control"], settings: { foreground: "#41403b", fontStyle: "bold" } },
-      { scope: ["string", "constant.character"], settings: { foreground: "#77746d", fontStyle: "italic" } },
-      { scope: ["constant.numeric", "constant.language"], settings: { foreground: "#77746d", fontStyle: "italic" } },
-      { scope: ["entity.name.function", "support.function"], settings: { foreground: "#41403b" } },
-      { scope: ["entity.name.type", "support.type"], settings: { foreground: "#77746d" } },
-      { scope: ["variable", "meta.object-literal.key"], settings: { foreground: "#73716b" } },
-      { scope: ["punctuation", "meta.brace"], settings: { foreground: "#96938b" } },
-      { scope: ["entity.name.tag", "support.constant"], settings: { foreground: "#77746d", fontStyle: "bold" } },
+      {
+        scope: ["comment", "punctuation.definition.comment"],
+        settings: { foreground: "#6d7a9e", fontStyle: "italic" },
+      },
+      {
+        scope: ["keyword", "storage", "storage.type", "keyword.control"],
+        settings: { foreground: "#002fa7", fontStyle: "bold" },
+      },
+      {
+        scope: ["string", "constant.character"],
+        settings: { foreground: "#3b4c7a", fontStyle: "italic" },
+      },
+      {
+        scope: ["constant.numeric", "constant.language"],
+        settings: { foreground: "#002fa7" },
+      },
+      {
+        scope: ["entity.name.function", "support.function"],
+        settings: { foreground: "#0b122b", fontStyle: "bold" },
+      },
+      {
+        scope: ["entity.name.type", "support.type"],
+        settings: { foreground: "#2c3d70" },
+      },
+      {
+        scope: ["variable", "meta.object-literal.key"],
+        settings: { foreground: "#2a3554" },
+      },
+      {
+        scope: ["punctuation", "meta.brace"],
+        settings: { foreground: "#6d7a9e" },
+      },
+      {
+        scope: ["entity.name.tag", "support.constant"],
+        settings: { foreground: "#002fa7", fontStyle: "bold" },
+      },
     ],
   },
   dark: {
     name: "zenbones-dark",
     type: "dark",
     colors: {
-      "editor.background": "#1b1917",
-      "editor.foreground": "#c4c2bd",
-      "editorLineNumber.foreground": "#696762",
-      "editor.selectionBackground": "#393632",
+      "editor.background": "#111110",
+      "editor.foreground": "#e8e6df",
+      "editorLineNumber.foreground": "#68665f",
+      "editor.selectionBackground": "#33221a",
     },
     tokenColors: [
-      { scope: ["comment", "punctuation.definition.comment"], settings: { foreground: "#85827c", fontStyle: "italic" } },
-      { scope: ["keyword", "storage", "storage.type", "keyword.control"], settings: { foreground: "#c4c2bd", fontStyle: "bold" } },
-      { scope: ["string", "constant.character"], settings: { foreground: "#99968f", fontStyle: "italic" } },
-      { scope: ["constant.numeric", "constant.language"], settings: { foreground: "#99968f", fontStyle: "italic" } },
-      { scope: ["entity.name.function", "support.function"], settings: { foreground: "#c4c2bd" } },
-      { scope: ["entity.name.type", "support.type"], settings: { foreground: "#99968f" } },
-      { scope: ["variable", "meta.object-literal.key"], settings: { foreground: "#96938d" } },
-      { scope: ["punctuation", "meta.brace"], settings: { foreground: "#77746e" } },
-      { scope: ["entity.name.tag", "support.constant"], settings: { foreground: "#99968f", fontStyle: "bold" } },
+      {
+        scope: ["comment", "punctuation.definition.comment"],
+        settings: { foreground: "#828078", fontStyle: "italic" },
+      },
+      {
+        scope: ["keyword", "storage", "storage.type", "keyword.control"],
+        settings: { foreground: "#ff6629", fontStyle: "bold" },
+      },
+      {
+        scope: ["string", "constant.character"],
+        settings: { foreground: "#b8b5ab", fontStyle: "italic" },
+      },
+      {
+        scope: ["constant.numeric", "constant.language"],
+        settings: { foreground: "#ff6629" },
+      },
+      {
+        scope: ["entity.name.function", "support.function"],
+        settings: { foreground: "#f4f3ee", fontStyle: "bold" },
+      },
+      {
+        scope: ["entity.name.type", "support.type"],
+        settings: { foreground: "#c9c6bc" },
+      },
+      {
+        scope: ["variable", "meta.object-literal.key"],
+        settings: { foreground: "#d6d4cc" },
+      },
+      {
+        scope: ["punctuation", "meta.brace"],
+        settings: { foreground: "#7c7a72" },
+      },
+      {
+        scope: ["entity.name.tag", "support.constant"],
+        settings: { foreground: "#ff6629", fontStyle: "bold" },
+      },
     ],
   },
 };
@@ -101,7 +155,6 @@ site
         id: "iconify",
         src: "https://api.iconify.design/{variant}/{name}.svg",
         variants: [
-          "pixelarticons",
           "fa6-brands",
           "lucide",
         ],
@@ -111,7 +164,7 @@ site
   .use(esbuild())
   .use(googleFonts({
     fonts:
-      "https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=VT323&display=swap",
+      "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400..900&display=swap",
   }))
   .use(tailwindcss())
   .use(lightningcss({

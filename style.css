@@ -5,24 +5,34 @@
 @custom-variant dark (@container root style(--resolved-theme: dark));
 
 @theme {
-  --font-sans: "Inter", "Noto Sans SC", sans-serif;
-  --font-mono: "Source Code Pro", monospace;
-  --font-pixel: "VT323", monospace;
-  --font-handwrite: "Caveat", cursive;
+  --font-sans: "Inter", "Noto Sans SC", "PingFang SC", -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, monospace;
 
-  --color-primary: light-dark(#ff6f61, #cc007b);
-  --color-accent-0: light-dark(#0044ff, #ccff00);
-  --color-accent-1: light-dark(#7700cc, #6a0dad);
-  --color-accent-2: light-dark(#008899, #00ffff);
-  --color-background-0: light-dark(#ffffff, #121212);
-  --color-background-1: light-dark(#f0f0f8, #1a1a2e);
-  --color-text-0: light-dark(#0a0a0a, #eaeaea);
-  --color-text-1: light-dark(#525252, #a8a8a8);
+  /* Act I (Flood): Classic Klein Blue (Light) / Jet Black + Industrial Orange (Dark) */
+  --color-flood-bg: light-dark(#002fa7, #070707);
+  --color-flood-fg: light-dark(#ffffff, #f4f3ee);
+  --color-flood-muted: light-dark(rgba(255, 255, 255, 0.72), #8c8a83);
+  --color-flood-line: light-dark(rgba(255, 255, 255, 0.28), #262522);
+  --color-flood-strong: light-dark(#ffffff, #ff4800);
+  --color-flood-signal: light-dark(#ffffff, #ff4800);
+  --color-flood-signal-fg: light-dark(#002fa7, #070707);
+
+  /* Act II (Article Banner & Reading Paper) */
+  --color-banner-bg: light-dark(#002fa7, #ff4800);
+  --color-banner-fg: light-dark(#ffffff, #070707);
+  --color-banner-muted: light-dark(rgba(255, 255, 255, 0.76), rgba(7, 7, 7, 0.7));
+  --color-banner-line: light-dark(rgba(255, 255, 255, 0.28), rgba(7, 7, 7, 0.24));
+  --color-banner-badge: light-dark(#ffffff, #070707);
+  --color-banner-badge-fg: light-dark(#002fa7, #ff4800);
+
+  --color-paper-bg: light-dark(#ffffff, #0b0b0a);
+  --color-paper-fg: light-dark(#0b1026, #ecebe6);
+  --color-paper-muted: light-dark(#4e5a80, #8f8d86);
+  --color-paper-line: light-dark(#d3dcf5, #252421);
+  --color-paper-accent: light-dark(#002fa7, #ff4800);
+  --color-paper-accent-fg: light-dark(#ffffff, #070707);
 
   --animate-blink: blink 1s step-end infinite;
-  --animate-flip: flip 0.8s ease-in-out;
-  --animate-wobble: wobble 0.8s ease-in-out;
-  --animate-tada: tada 0.8s ease-in-out;
 
   @keyframes blink {
     0%,
@@ -34,103 +44,6 @@
       opacity: 0;
     }
   }
-
-  @keyframes flip {
-    from {
-      transform: perspective(400px) rotateY(0);
-    }
-
-    40% {
-      transform: perspective(400px) translateZ(150px) rotateY(-190deg);
-    }
-
-    50% {
-      transform: perspective(400px) translateZ(150px) rotateY(-170deg);
-    }
-
-    80% {
-      transform: perspective(400px) scale3d(0.95, 0.95, 0.95) rotateY(0);
-    }
-
-    to {
-      transform: perspective(400px) rotateY(0);
-    }
-  }
-
-  @keyframes wobble {
-    from {
-      transform: translate3d(0, 0, 0);
-    }
-
-    15% {
-      transform: translate3d(-25%, 0, 0) rotate3d(0, 0, 1, -5deg);
-    }
-
-    30% {
-      transform: translate3d(20%, 0, 0) rotate3d(0, 0, 1, 3deg);
-    }
-
-    45% {
-      transform: translate3d(-15%, 0, 0) rotate3d(0, 0, 1, -3deg);
-    }
-
-    60% {
-      transform: translate3d(10%, 0, 0) rotate3d(0, 0, 1, 2deg);
-    }
-
-    75% {
-      transform: translate3d(-5%, 0, 0) rotate3d(0, 0, 1, -1deg);
-    }
-
-    to {
-      transform: translate3d(0, 0, 0);
-    }
-  }
-
-  @keyframes tada {
-    from {
-      transform: scale3d(1, 1, 1);
-    }
-
-    10%,
-    20% {
-      transform: scale3d(0.9, 0.9, 0.9) rotate3d(0, 0, 1, -3deg);
-    }
-
-    30%,
-    50%,
-    70%,
-    90% {
-      transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, 3deg);
-    }
-
-    40%,
-    60%,
-    80% {
-      transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, -3deg);
-    }
-
-    to {
-      transform: scale3d(1, 1, 1);
-    }
-  }
-}
-
-@utility prose-color {
-  --tw-prose-body: var(--color-text-0);
-  --tw-prose-headings: var(--color-text-0);
-  --tw-prose-lead: var(--color-text-1);
-  --tw-prose-links: var(--color-text-1);
-  --tw-prose-bold: var(--color-text-0);
-  --tw-prose-counters: var(--color-text-1);
-  --tw-prose-bullets: var(--color-text-1);
-  --tw-prose-hr: var(--color-text-1);
-  --tw-prose-quotes: var(--color-text-1);
-  --tw-prose-quote-borders: var(--color-text-1);
-  --tw-prose-captions: var(--color-text-1);
-  --tw-prose-code: var(--color-text-1);
-  --tw-prose-th-borders: var(--color-text-1);
-  --tw-prose-td-borders: var(--color-text-1);
 }
 
 html {
@@ -157,26 +70,394 @@ html.scheme-dark {
   --resolved-theme: dark;
 }
 
-@keyframes slide-out {
-  to {
-    transform: translateX(-100%);
+/* Global surface sync with <native-router> via pure CSS :has() */
+html {
+  --surface-bg: var(--color-flood-bg);
+  --surface-fg: var(--color-flood-fg);
+  --surface-accent: var(--color-flood-strong);
+  --surface-accent-fg: var(--color-flood-signal-fg);
+  background-color: var(--color-flood-bg);
+}
+
+html:has([data-surface="paper"]) {
+  --surface-bg: var(--color-paper-bg);
+  --surface-fg: var(--color-paper-fg);
+  --surface-accent: var(--color-paper-accent);
+  --surface-accent-fg: var(--color-paper-accent-fg);
+  background-color: var(--color-paper-bg);
+}
+
+body {
+  background-color: var(--surface-bg);
+  color: var(--surface-fg);
+}
+
+/* Sharp 0px architectural scrollbars: 12px hit area, 4px sleek bar at rest -> 10px on hover (zero layout shift) */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--surface-accent);
+  background-clip: content-box;
+  border: 4px solid transparent;
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+  border-width: 1px;
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--surface-bg);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html,
+  .prose pre.shiki > code {
+    scrollbar-width: thin;
+    scrollbar-color: var(--surface-accent) var(--surface-bg);
   }
 }
 
-@keyframes slide-in {
-  from {
-    transform: translateX(100%);
-  }
+/* Top nav bar adapts automatically between Act I (Flood) and Act II (Article Banner) */
+.site-header {
+  --header-hover-bg: var(--color-flood-signal);
+  --header-hover-fg: var(--color-flood-signal-fg);
+  background-color: var(--color-flood-bg);
+  color: var(--color-flood-fg);
+  border-bottom: 1.5px solid var(--color-flood-line);
+}
+
+.site-header .nav-muted {
+  color: var(--color-flood-muted);
+}
+
+.site-header .nav-link:hover {
+  background-color: var(--header-hover-bg);
+  color: var(--header-hover-fg);
+}
+
+body:has([data-surface="paper"]) .site-header {
+  --header-hover-bg: var(--color-banner-badge);
+  --header-hover-fg: var(--color-banner-badge-fg);
+  background-color: var(--color-banner-bg);
+  color: var(--color-banner-fg);
+  border-bottom-color: var(--color-banner-line);
+}
+
+body:has([data-surface="paper"]) .site-header .nav-muted {
+  color: var(--color-banner-muted);
+}
+
+.theme-toggle-btn {
+  border: 1.5px solid currentColor;
+  color: currentColor;
+  transition: background-color 70ms linear, color 70ms linear, border-color 70ms
+    linear;
+}
+
+.theme-toggle-btn:hover {
+  background-color: var(--header-hover-bg);
+  border-color: var(--header-hover-bg);
+  color: var(--header-hover-fg);
+}
+
+/* Scroll-top button inherits current surface automatically inside Shadow DOM */
+.scroll-top-btn {
+  background-color: var(--surface-bg);
+  color: var(--surface-accent);
+  border: 1.5px solid var(--surface-accent);
+  transition: background-color 70ms linear, color 70ms linear;
+}
+
+.scroll-top-btn:hover {
+  background-color: var(--surface-accent);
+  color: var(--surface-accent-fg);
+}
+
+/* Active navigation state driven purely by active route marker */
+body:has([data-route="home"]) .site-header [data-nav-link="home"],
+body:has([data-route="posts"]) .site-header [data-nav-link="posts"] {
+  background-color: var(--color-flood-signal);
+  color: var(--color-flood-signal-fg);
+}
+
+body:has([data-surface="paper"]):has([data-route="posts"]) .site-header [data-nav-link="posts"] {
+  background-color: var(--color-banner-badge);
+  color: var(--color-banner-badge-fg);
+}
+
+/* Footer adapts automatically between Act I (Flood) and Act II (Paper) */
+.site-footer {
+  background-color: var(--color-flood-bg);
+  color: var(--color-flood-muted);
+  border-top: 1.5px solid var(--color-flood-line);
+}
+
+.site-footer a {
+  color: var(--color-flood-fg);
+  border-bottom: 1px solid var(--color-flood-line);
+}
+
+.site-footer a:hover {
+  background-color: var(--color-flood-signal);
+  color: var(--color-flood-signal-fg);
+  border-bottom-color: transparent;
+}
+
+body:has([data-surface="paper"]) .site-footer {
+  background-color: var(--color-paper-bg);
+  color: var(--color-paper-muted);
+  border-top-color: var(--color-paper-line);
+}
+
+body:has([data-surface="paper"]) .site-footer a {
+  color: var(--color-paper-fg);
+  border-bottom-color: var(--color-paper-line);
+}
+
+body:has([data-surface="paper"]) .site-footer a:hover {
+  background-color: var(--color-paper-accent);
+  color: var(--color-paper-accent-fg);
+  border-bottom-color: transparent;
+}
+
+/* Selection colors */
+::selection {
+  background-color: var(--color-flood-signal);
+  color: var(--color-flood-signal-fg);
+}
+
+body:has([data-surface="paper"]) ::selection {
+  background-color: var(--color-paper-accent);
+  color: var(--color-paper-accent-fg);
+}
+
+/*
+ * Disconnected Double-Outline Offset Shadow ("双描边错位阴影，上下不相连")
+ * Layer 1: 6px solid surface cutout gap around upper border (keeps 8px offset, widens disconnection gap)
+ * Layer 2: offset fill masking the interior of the lower wireframe
+ * Layer 3: 1.5px offset lower wireframe stroke
+ */
+.wire-shadow-flood {
+  background-color: var(--color-flood-bg);
+  border: 1.5px solid var(--color-flood-strong);
+  box-shadow:
+    0 0 0 6px var(--color-flood-bg),
+    8px 8px 0 0 var(--color-flood-bg),
+    8px 8px 0 1.5px var(--color-flood-strong);
+  transition:
+    transform 80ms ease-out,
+    box-shadow 80ms ease-out,
+    background-color 70ms linear,
+    color 70ms linear;
+}
+
+.wire-shadow-flood:hover {
+  background-color: var(--color-flood-signal);
+  color: var(--color-flood-signal-fg);
+  transform: translate(-2px, -2px);
+  box-shadow:
+    0 0 0 7px var(--color-flood-bg),
+    10px 10px 0 0 var(--color-flood-bg),
+    10px 10px 0 1.5px var(--color-flood-strong);
+}
+
+.wire-shadow-flood:active {
+  transform: translate(6px, 6px);
+  box-shadow:
+    0 0 0 1.5px var(--color-flood-bg),
+    2px 2px 0 0 var(--color-flood-bg),
+    2px 2px 0 1.5px var(--color-flood-strong);
+}
+
+.wire-shadow-paper {
+  background-color: var(--color-paper-bg);
+  border: 1.5px solid var(--color-paper-accent);
+  box-shadow:
+    0 0 0 6px var(--color-paper-bg),
+    8px 8px 0 0 var(--color-paper-bg),
+    8px 8px 0 1.5px var(--color-paper-accent);
+}
+
+.wire-shadow-paper-interactive {
+  background-color: var(--color-paper-bg);
+  color: var(--color-paper-fg);
+  border: 1.5px solid var(--color-paper-accent);
+  box-shadow:
+    0 0 0 4px var(--color-paper-bg),
+    6px 6px 0 0 var(--color-paper-bg),
+    6px 6px 0 1.5px var(--color-paper-accent);
+  transition:
+    transform 80ms ease-out,
+    box-shadow 80ms ease-out,
+    background-color 70ms linear,
+    color 70ms linear;
+}
+
+.wire-shadow-paper-interactive:hover {
+  background-color: var(--color-paper-accent);
+  color: var(--color-paper-accent-fg);
+  transform: translate(-1px, -1px);
+  box-shadow:
+    0 0 0 4.5px var(--color-paper-bg),
+    7px 7px 0 0 var(--color-paper-bg),
+    7px 7px 0 1.5px var(--color-paper-accent);
+}
+
+.wire-shadow-paper-interactive:active {
+  transform: translate(4px, 4px);
+  box-shadow:
+    0 0 0 1.5px var(--color-paper-bg),
+    2px 2px 0 0 var(--color-paper-bg),
+    2px 2px 0 1.5px var(--color-paper-accent);
+}
+
+/* Sharp prose overrides for Act II Technical Reading Sheet */
+@utility prose-editorial {
+  --tw-prose-body: var(--color-paper-fg);
+  --tw-prose-headings: var(--color-paper-accent);
+  --tw-prose-lead: var(--color-paper-muted);
+  --tw-prose-links: var(--color-paper-accent);
+  --tw-prose-bold: var(--color-paper-fg);
+  --tw-prose-counters: var(--color-paper-accent);
+  --tw-prose-bullets: var(--color-paper-accent);
+  --tw-prose-hr: var(--color-paper-line);
+  --tw-prose-quotes: var(--color-paper-fg);
+  --tw-prose-quote-borders: var(--color-paper-accent);
+  --tw-prose-captions: var(--color-paper-muted);
+  --tw-prose-code: var(--color-paper-accent);
+  --tw-prose-th-borders: var(--color-paper-accent);
+  --tw-prose-td-borders: var(--color-paper-line);
+}
+
+/* Disable coding ligatures so raw ASCII tokens (->, ::, <-, !=) stay unambiguous */
+code,
+pre {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+}
+
+/* Isolate prose stacking context so pre::after stripes sit above paper-bg and below pre */
+.prose {
+  isolation: isolate;
+}
+
+/* Shiki code blocks inside prose get the Bold Diagonal Stripe Offset Shadow */
+.prose pre.shiki {
+  position: relative;
+  overflow: visible;
+  border-radius: 0;
+  border: 1.5px solid var(--color-paper-accent);
+  box-shadow: none;
+  margin-top: 1.75rem;
+  margin-bottom: 2.5rem;
+  margin-right: 10px;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.65;
+}
+
+.prose pre.shiki::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translate(9px, 9px);
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--color-paper-accent) 0 3px,
+    transparent 3px 9px
+  );
+}
+
+.prose pre.shiki > code {
+  display: block;
+  overflow-x: auto;
+  padding: 1.15rem 1.25rem;
+}
+
+.prose pre.shiki > code::-webkit-scrollbar {
+  height: 10px;
+}
+
+.prose pre.shiki > code::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.prose pre.shiki > code::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+}
+
+.prose pre.shiki > code::-webkit-scrollbar-thumb:hover,
+.prose pre.shiki > code::-webkit-scrollbar-thumb:active {
+  border-width: 1px;
+}
+
+.prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  font-weight: 500;
+  padding: 0.12em 0.35em;
+  border: 1px solid var(--color-paper-line);
+  background-color: light-dark(#f3f6fd, #151513);
+}
+
+.prose :not(pre) > code::before,
+.prose :not(pre) > code::after {
+  content: none;
+}
+
+.prose blockquote {
+  font-style: normal;
+  border-left-width: 3px;
+  border-left-color: var(--color-paper-accent);
+  padding-left: 1.25rem;
+}
+
+.prose blockquote p::before,
+.prose blockquote p::after {
+  content: none;
+}
+
+.prose h2,
+.prose h3,
+.prose h4 {
+  letter-spacing: -0.03em;
+  font-weight: 900;
+}
+
+.prose a {
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: background-color 70ms linear, color 70ms linear;
+}
+
+.prose a:hover {
+  background-color: var(--color-paper-accent);
+  color: var(--color-paper-accent-fg);
+  text-decoration-color: transparent;
+}
+
+.prose img {
+  border: 1.5px solid var(--color-paper-line);
+  border-radius: 0;
+}
+
+/* Ensure custom elements inherit parent display typography over Tailwind v4's :host preflight */
+type-writer {
+  font-family: inherit;
 }
 
 *:not(:defined) {
   display: none;
 }
-
-/* ::view-transition-old(root) { */
-/* animation: 0.4s ease-in-out both slide-out; */
-/* } */
-
-/* ::view-transition-new(root) { */
-/* animation: 0.4s ease-in-out both slide-in; */
-/* } */

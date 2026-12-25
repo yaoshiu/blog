@@ -10,41 +10,241 @@ jsonLd:
 
 works:
   - name: pretty-der6y
+    repo: yaoshiu/pretty-der6y
     url: https://github.com/yaoshiu/pretty-der6y
-    icon: |
-      <img class="size-4 scale-125" src="/assets/pretty-der6y.svg" alt="pretty-der6y icon">
     description: Some hacks on my college running app. They made me do this tho :P.
   - name: Opus
+    repo: yaoshiu/opus
     url: https://github.com/yaoshiu/opus
-    icon: 🎼
     description: Kernel Lisp, reimagined.
 ---
 
-<article
-  class="
-    prose prose-color
-    prose-pre:rounded prose-pre:border prose-pre:border-text-1/25
-  "
->
-  <h1>About Me</h1>
-  <p>
-    <strong>Some works:</strong>
-    <ul class="not-prose list-disc">
+{{ set posts = search.pages("url^=/posts/ url!=/posts/", "date=desc") }}
+
+<div data-surface="flood" data-route="home" class="w-full flex-1 flex flex-col">
+  <!-- Full-Bleed Asymmetric Hero -->
+  <section
+    class="grid grid-cols-1 md:grid-cols-12 border-b-2 border-flood-strong">
+    <div
+      class="
+        md:col-span-9 px-6 md:px-10 py-10 md:py-14
+        flex flex-col justify-between gap-6
+        md:border-r border-flood-line
+      "
+    >
+      <div class="font-mono text-xs uppercase tracking-widest text-flood-muted">
+        ~/faya.sh
+      </div>
+      <h1
+        class="
+          font-black uppercase leading-[0.83] tracking-[-0.055em]
+          text-[clamp(3.6rem,11vw,8.4rem)]
+        "
+      >
+        <span class="sr-only">Fay Ash</span>
+        {{ comp.typewriter({ text: ["WELCOME", "FAY ASH"], speed: 120, dec_speed: 45 }) }}
+      </h1>
+    </div>
+
+    <div
+      class="
+        md:col-span-3 px-6 md:px-8 py-6 md:py-10
+        flex flex-col justify-between gap-6
+        font-mono text-xs border-t md:border-t-0 border-flood-line
+      "
+    >
+      <dl class="space-y-2">
+        <div
+          class="flex justify-between gap-2 pb-1.5 border-b border-flood-line">
+          <dt class="text-flood-muted">MAIL</dt>
+          <dd>
+            <a href="mailto:{{ email }}"
+              class="font-bold hover:underline">{{ email }}</a>
+          </dd>
+        </div>
+        <div
+          class="flex justify-between gap-2 pb-1.5 border-b border-flood-line">
+          <dt class="text-flood-muted">GITHUB</dt>
+          <dd>
+            <a
+              href="https://github.com/{{ github }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-bold hover:underline"
+            >{{ github }}</a>
+          </dd>
+        </div>
+        <div
+          class="flex justify-between gap-2 pb-1.5 border-b border-flood-line">
+          <dt class="text-flood-muted">STEAM</dt>
+          <dd>
+            <a
+              href="https://steamcommunity.com/id/{{ steam }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-bold hover:underline"
+            >{{ steam }}</a>
+          </dd>
+        </div>
+        <div
+          class="flex justify-between gap-2 pb-1.5 border-b border-flood-line">
+          <dt class="text-flood-muted">PSN</dt>
+          <dd>
+            <a
+              href="https://profile.playstation.com/{{ psn }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-bold hover:underline"
+            >{{ psn }}</a>
+          </dd>
+        </div>
+        <div
+          class="flex justify-between gap-2 pb-1.5 border-b border-flood-line">
+          <dt class="text-flood-muted">SWITCH</dt>
+          <dd>
+            <a
+              href="{{ nintendo.url }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-bold tabular-nums hover:underline"
+            >{{ nintendo.code }}</a>
+          </dd>
+        </div>
+      </dl>
+
+      <div class="pb-2 pr-2">
+        <a
+          href="/posts/"
+          class="
+            wire-shadow-flood inline-flex items-center justify-between w-full
+            px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider
+          "
+        >
+          <span>ls /posts</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-Bleed Works Section with Disconnected Double-Outline Offset Shadows -->
+  <section class="grid grid-cols-1 md:grid-cols-12 border-b border-flood-line">
+    <div
+      class="
+        md:col-span-3 px-6 md:px-10 py-6 md:py-10
+        flex md:flex-col justify-between gap-2
+        font-mono text-xs uppercase tracking-widest
+        md:border-r border-flood-line
+      "
+    >
+      <h2 class="font-bold text-flood-strong">## Works</h2>
+      <span class="text-flood-muted tabular-nums">
+        {{ String(works.length).padStart(2, "0") }} repos
+      </span>
+    </div>
+
+    <div
+      class="md:col-span-9 p-6 md:p-10 grid grid-cols-1 sm:grid-cols-2 gap-9">
+      {{ set workIdx = 0 }}
       {{ for work of works }}
-        <li class="gap-2 text-sm mt-2 ml-4">
-          <a
-            class="
-              inline-flex items-center gap-1 w-max h-max rounded-md
-              p-1 text-text-1 bg-text-1/10 hover:bg-text-1/25
-              align-middle
-            "
-            href="{{ work.url }}"
-          >
-            {{ work.icon }}
-            <strong>{{ work.name }}</strong>
-          </a><span class="align-middle">: {{ work.description }}</span>
-        </li>
+        {{ set workIdx = workIdx + 1 }}
+        <a
+          href="{{ work.url }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="
+            wire-shadow-flood group mr-2 mb-2 p-6
+            flex flex-col justify-between gap-6 min-h-40
+          "
+        >
+          <div class="flex items-center justify-between gap-2 font-mono text-xs">
+            <span class="inline-flex items-center gap-2 opacity-80 group-hover:opacity-100">
+              <span class="tabular-nums font-bold">
+                {{ String(workIdx).padStart(2, "0") }}
+              </span>
+              <span>//</span>
+              <span>{{ work.repo }}</span>
+            </span>
+            <span class="font-bold" aria-hidden="true">↗</span>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-2xl md:text-3xl font-black tracking-tight">
+              {{ work.name }}
+            </div>
+            <p class="text-sm leading-relaxed opacity-80 group-hover:opacity-100">
+              {{ work.description }}
+            </p>
+          </div>
+        </a>
       {{ /for }}
-    </ul>
-  </p>
-</article>
+    </div>
+  </section>
+
+  <!-- Full-Bleed Recent Posts Index -->
+  <section class="grid grid-cols-1 md:grid-cols-12 flex-1">
+    <div
+      class="
+        md:col-span-3 px-6 md:px-10 py-6 md:py-10
+        flex md:flex-col justify-between gap-2
+        font-mono text-xs uppercase tracking-widest
+        md:border-r border-flood-line
+      "
+    >
+      <h2 class="font-bold text-flood-strong">## Posts</h2>
+      <a
+        href="/posts/"
+        class="underline underline-offset-4 hover:opacity-80 transition-opacity"
+      >all /posts →</a>
+    </div>
+
+    <div class="md:col-span-9">
+      <ul>
+        {{ set postNum = posts.length }}
+        {{ for post of posts }}
+          <li class="border-b border-flood-line last:border-b-0">
+            <a
+              href="{{ post.url }}"
+              class="
+                group grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-baseline
+                px-6 md:px-10 py-5
+                hover:bg-flood-signal hover:text-flood-signal-fg
+                transition-colors duration-75
+              "
+            >
+              <span
+                class="
+                  sm:col-span-1 font-mono text-xs font-bold tabular-nums
+                  text-flood-strong group-hover:text-flood-signal-fg
+                "
+              >
+                {{ String(postNum).padStart(2, "0") }}
+              </span>
+              <span
+                class="sm:col-span-8 text-xl md:text-2xl font-extrabold tracking-tight leading-snug"
+                style="view-transition-name: post-title-{{ post.basename }}"
+              >
+                {{ post.title }}
+              </span>
+              <span
+                class="
+                  sm:col-span-3 sm:text-right font-mono text-xs tabular-nums
+                  text-flood-muted group-hover:text-flood-signal-fg
+                "
+              >
+                <span style="view-transition-name: post-date-{{ post.basename }}">
+                  {{ post.date |> date("yyyy-MM-dd") }}
+                </span>
+                ·
+                <span style="view-transition-name: post-reading-info-{{ post.basename }}">
+                  {{ post.readingInfo.minutes }}m
+                </span>
+              </span>
+            </a>
+          </li>
+          {{ set postNum = postNum - 1 }}
+        {{ /for }}
+      </ul>
+    </div>
+  </section>
+</div>
