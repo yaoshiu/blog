@@ -38,6 +38,11 @@ export class TypeWriter extends BaseElement {
 
     this.#controller?.abort();
 
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      this.#span.textContent = this.text.at(-1) ?? "";
+      return;
+    }
+
     this.#controller = new AbortController();
     const signal = this.#controller.signal;
 

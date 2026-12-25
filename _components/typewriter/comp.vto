@@ -1,4 +1,5 @@
 <type-writer
+  aria-hidden="true"
   {{
     {
       text: text.join("|"),
@@ -25,6 +26,11 @@
         vertical-align: -0.06em;
         background-color: var(--color-flood-strong);
         animation: blink 1s step-end infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cursor {
+          animation: none;
+        }
       }
       @keyframes blink {
         0%,
