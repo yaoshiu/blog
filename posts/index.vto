@@ -1,9 +1,15 @@
 ---
 layout: layouts/base.vto
 title: Posts - Fay Ash
+description: All posts by Fay Ash.
+date: Git Last Modified
 
 jsonLd:
   "@type": Blog
+  name: =title
+  description: =description
+  inLanguage: =lang
+  url: =url
 ---
 
 {{ set posts = search.pages("url^=/posts/ url!=/posts/", "date=desc") }}

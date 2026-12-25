@@ -27,5 +27,6 @@ jsonLd:
   author:
     "@type": Person
     name: Fay Ash
+    url: https://faya.sh/
     sameAs:
       - https://github.com/yaoshiu

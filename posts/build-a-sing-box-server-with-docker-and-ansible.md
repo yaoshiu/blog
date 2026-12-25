@@ -1,7 +1,7 @@
 ---
 title: Build a Sing Box Server with Docker and Ansible
-description: This article briefly documents the process of deploying a sing-box server on a VPS using Ansible and Docker Compose, with automated subscription management implemented through Serenity.
-published: 2025-02-05
+description: Deploying a sing-box server on a VPS with Ansible and Docker Compose, plus automated subscription management via Serenity.
+date: 2025-02-05
 ---
 
 I now use ChatGPT virtually everywhere, and it has almost entirely replaced

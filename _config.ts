@@ -265,6 +265,33 @@ site
     },
   }))
   .use(sourceMaps())
+  .use(readingInfo())
+  .preprocess([".md"], (pages) => {
+    for (const page of pages) {
+      if (!page.data.url.startsWith("/posts/")) {
+        continue;
+      }
+      page.data.metas = {
+        type: "article",
+        ...page.data.metas,
+      };
+      page.data.jsonLd = {
+        ...page.data.jsonLd,
+        "@type": "BlogPosting",
+        headline: "=title",
+        description: "=description",
+        datePublished: "=date",
+        inLanguage: "=lang",
+        image: "=metas.image",
+        wordCount: "=readingInfo.words",
+        url: "=url",
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": "=url",
+        },
+      };
+    }
+  })
   .use(ogImages({
     options: {
       width: 1200,
@@ -284,13 +311,24 @@ site
   .use(svgo())
   .use(inline())
   .use(feed({
+    query: "url^=/posts/ url!=/posts/",
+    sort: "date=desc",
     info: {
       title: "=site",
       description: "My personal website",
       published: new Date(),
+      lang: "en",
+      authorName: "Fay Ash",
+      authorUrl: "https://faya.sh/",
+    },
+    items: {
+      title: "=title",
+      description: "=description",
+      published: "=date",
+      content: "=children",
+      lang: "=lang",
     },
   }))
-  .use(readingInfo())
   .use(sitemap())
   .use(robots())
   .use(attributes())
