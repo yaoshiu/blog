@@ -179,7 +179,8 @@
 
   @supports not selector(::-webkit-scrollbar) {
     html,
-    .prose pre.shiki > code {
+    .prose pre.shiki > code,
+    .prose .katex-display > .katex {
       scrollbar-width: thin;
       scrollbar-color: var(--surface-accent) var(--surface-bg);
     }
@@ -1107,7 +1108,7 @@
     line-height: 1.82;
     color: var(--color-paper-fg);
 
-    & > :first-child:not(pre.shiki) {
+    & > :first-child:not(pre.shiki, .katex-display) {
       margin-top: 0;
     }
 
@@ -1163,7 +1164,7 @@
       }
     }
 
-    & :is(h2, h3, h4) + :not(pre.shiki) {
+    & :is(h2, h3, h4) + :not(pre.shiki, .katex-display) {
       margin-top: 0;
     }
 
@@ -1459,11 +1460,83 @@
       margin-block: 1.75em;
       border: 1.5px solid var(--color-paper-line);
     }
+  }
+}
 
-    & .katex-display {
-      overflow-x: auto;
-      overflow-y: hidden;
-      padding-block: 0.25rem;
+/*
+ * Unlayered KaTeX overrides so specificity (0,2,0) cleanly beats unlayered /katex.css (0,1,0)
+ * regardless of dynamic stylesheet injection order via <native-router>.
+ */
+.prose .katex-display {
+  position: relative;
+  overflow: visible;
+  margin: 2.25rem 10px 2.4rem 0;
+  border: 1.5px solid var(--color-paper-accent);
+  background-color: var(--color-paper-bg);
+
+  &::before {
+    content: "$$";
+    position: absolute;
+    top: 0;
+    left: 0.85rem;
+    transform: translateY(-50%);
+    padding: 0.12rem 0.48rem;
+    border: 1.5px solid var(--color-paper-accent);
+    background-color: var(--color-paper-bg);
+    color: var(--color-paper-accent);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: translate(8px, 8px);
+    pointer-events: none;
+    background-image: radial-gradient(
+      var(--color-paper-accent) 1.2px,
+      transparent 1.2px
+    );
+    background-size: 6px 6px;
+    opacity: 0.55;
+  }
+
+  & > .katex {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 1.55rem 1.25rem 1.25rem;
+
+    &::-webkit-scrollbar {
+      height: 10px;
     }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      border: 3px solid transparent;
+
+      &:hover,
+      &:active {
+        border-width: 1px;
+      }
+    }
+  }
+}
+
+.prose :not(.katex-display) > .katex {
+  &::before,
+  &::after {
+    content: "$";
+    font-family: var(--font-mono);
+    font-style: normal;
+    font-size: 0.78em;
+    color: var(--color-paper-accent);
+    opacity: 0.42;
   }
 }
