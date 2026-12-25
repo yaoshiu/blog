@@ -32,10 +32,10 @@ export default class NativeRouter extends BaseElement {
             const content = target.innerHTML;
             if (document.startViewTransition) {
               document.startViewTransition(() =>
-                this.#update(content, doc.title)
+                this.#update(content, doc.title, doc)
               );
             } else {
-              this.#update(content, doc.title);
+              this.#update(content, doc.title, doc);
             }
           } else {
             location.assign(url);
@@ -47,7 +47,19 @@ export default class NativeRouter extends BaseElement {
     });
   };
 
-  #update(content: string, title: string) {
+  #update(content: string, title: string, doc: Document) {
+    for (const link of doc.head.querySelectorAll('link[rel="stylesheet"]')) {
+      const href = link.getAttribute("href");
+      if (
+        href &&
+        !document.head.querySelector(`link[rel="stylesheet"][href="${href}"]`)
+      ) {
+        const el = document.createElement("link");
+        el.rel = "stylesheet";
+        el.href = href;
+        document.head.appendChild(el);
+      }
+    }
     document.title = title;
     this.setHTMLUnsafe(content);
   }

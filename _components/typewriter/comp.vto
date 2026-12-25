@@ -1,5 +1,4 @@
 <type-writer
-  class="inline-block"
   {{
     {
       text: text.join("|"),
@@ -11,8 +10,32 @@
   }}
 >
   <template shadowrootmode="open">
-    <span class="text whitespace-pre"></span><span
-      class="inline-block w-[0.42em] h-[0.84em] ml-[0.12em] align-[-0.06em] bg-flood-strong animate-blink"
-    ></span>
+    <style>
+      :host {
+        display: inline-block;
+      }
+      .text {
+        white-space: pre;
+      }
+      .cursor {
+        display: inline-block;
+        width: 0.42em;
+        height: 0.84em;
+        margin-left: 0.12em;
+        vertical-align: -0.06em;
+        background-color: var(--color-flood-strong);
+        animation: blink 1s step-end infinite;
+      }
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0;
+        }
+      }
+    </style>
+    <span class="text"></span><span class="cursor"></span>
   </template>
 </type-writer>

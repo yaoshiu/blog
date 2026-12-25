@@ -54,26 +54,6 @@ function getAttrCache(instance: BaseElement): Map<string, unknown> {
   return m;
 }
 
-let _globalSheet: CSSStyleSheet | undefined;
-
-function globalSheet() {
-  if (_globalSheet) {
-    return _globalSheet;
-  }
-  _globalSheet = new CSSStyleSheet();
-  const rules: string[] = [];
-  for (const sheet of document.styleSheets) {
-    try {
-      for (const rule of sheet.cssRules) {
-        rules.push(rule.cssText);
-      }
-    } catch { /* cross-origin, skip */ }
-  }
-
-  _globalSheet.replaceSync(rules.join("\n"));
-  return _globalSheet;
-}
-
 export abstract class BaseElement extends HTMLElement {
   mounted?(): void;
 
@@ -95,11 +75,6 @@ export abstract class BaseElement extends HTMLElement {
   connectedCallback() {
     if (!this.shadowRoot) {
       return;
-    }
-
-    const sheet = globalSheet();
-    if (sheet) {
-      this.shadowRoot.adoptedStyleSheets = [sheet];
     }
 
     this.mounted?.();

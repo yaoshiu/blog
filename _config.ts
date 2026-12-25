@@ -23,7 +23,6 @@ import robots from "lume/plugins/robots.ts";
 import sitemap from "lume/plugins/sitemap.ts";
 import sourceMaps from "lume/plugins/source_maps.ts";
 import svgo from "lume/plugins/svgo.ts";
-import tailwindcss from "lume/plugins/tailwindcss.ts";
 import validateHtml from "lume/plugins/validate_html.ts";
 
 import { toKebab } from "@/lib/utils.ts";
@@ -256,10 +255,10 @@ site
   }))
   .use(esbuild())
   .use(googleFonts({
+    cssFile: "/fonts.css",
     fonts:
       "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400..900&display=swap",
   }))
-  .use(tailwindcss())
   .use(lightningcss({
     options: {
       exclude: Features.LightDark,
@@ -295,6 +294,16 @@ site
   .use(sitemap())
   .use(robots())
   .use(attributes())
+  .process([".html"], (pages) => {
+    for (const page of pages) {
+      if (page.document?.querySelector(".katex")) {
+        const link = page.document.createElement("link");
+        link.setAttribute("rel", "stylesheet");
+        link.setAttribute("href", "/katex.css");
+        page.document.head.appendChild(link);
+      }
+    }
+  })
   .use(checkUrls())
   .use(validateHtml({
     rules: {
@@ -338,6 +347,7 @@ site
   })
   .ignore("README.md")
   .add([".svg", ".jpg"])
+  .add("npm:katex/dist/katex.min.css", "/katex.css")
   .add("npm:katex/dist/fonts/**", "/fonts");
 
 site.process([".css"], (files) => {

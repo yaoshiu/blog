@@ -1,28 +1,135 @@
 <image-lightbox>
   <template shadowrootmode="open">
+    <style>
+      dialog {
+        box-sizing: border-box;
+        margin: auto;
+        padding: 0;
+        border: 0;
+        max-width: min(92vw, 72rem);
+        max-height: 88vh;
+        background: transparent;
+        overflow: visible;
+        outline: none;
+        cursor: zoom-out;
+        opacity: 0;
+        transition:
+          opacity 120ms linear,
+          overlay 120ms allow-discrete,
+          display 120ms allow-discrete;
+      }
+      dialog[open] {
+        opacity: 1;
+      }
+      @starting-style {
+        dialog[open] {
+          opacity: 0;
+        }
+      }
+      dialog::backdrop {
+        background-color: light-dark(
+          rgb(255 255 255 / 0.96),
+          rgb(11 11 10 / 0.96)
+        );
+        opacity: 0;
+        transition:
+          opacity 120ms linear,
+          overlay 120ms allow-discrete,
+          display 120ms allow-discrete;
+      }
+      dialog[open]::backdrop {
+        opacity: 1;
+      }
+      @starting-style {
+        dialog[open]::backdrop {
+          opacity: 0;
+        }
+      }
+      .close-btn {
+        box-sizing: border-box;
+        appearance: none;
+        position: fixed;
+        top: 1.5rem;
+        right: 1.5rem;
+        width: 2.5rem;
+        height: 2.5rem;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        background-color: var(--color-paper-bg);
+        color: var(--color-paper-accent);
+        border: 1.5px solid var(--color-paper-accent);
+        border-radius: 0;
+        transition: background-color 70ms linear, color 70ms linear;
+      }
+      .close-btn:hover {
+        background-color: var(--color-paper-accent);
+        color: var(--color-paper-accent-fg);
+      }
+      .close-btn svg {
+        display: block;
+        width: 1.25rem;
+        height: 1.25rem;
+      }
+      .frame {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        max-height: 88vh;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+        max-height: calc(88vh - 2.5rem);
+        width: auto;
+        height: auto;
+        min-height: 0;
+        object-fit: contain;
+        border: 1.5px solid var(--color-paper-accent);
+        border-radius: 0;
+        background-color: var(--color-paper-bg);
+      }
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.5rem 1.5rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        line-height: 1.4;
+      }
+      .caption {
+        margin: 0;
+        color: var(--color-paper-fg);
+      }
+      .caption:empty {
+        display: none;
+      }
+      .hint {
+        margin-left: auto;
+        color: var(--color-paper-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        white-space: nowrap;
+      }
+    </style>
     <div class="gallery">
       <slot></slot>
     </div>
 
-    <dialog
-      class="
-        m-auto max-w-[90vh] max-h-[90vh] bg-transparent overflow-visible outline-none
-        transition-all transition-discrete duration-300
-        scale-95 opacity-0
-        open:scale-100 open:opacity-100
-        starting:open:scale-95 starting:open:opacity-0
-        backdrop:transition-opacity backdrop:transition-discret backdrop:duration-300
-        backdrop:opacity-0 open:backdrop:opacity-100 starting:open:backdrop:opacity-0
-        backdrop:bg-black/10 backdrop:backdrop-blur-sm
-      "
-    >
-      <div class="flex flex-col items-center max-h-[90vh] gap-2">
-        <img
-          src="data:,,"
-          class="min-h-0 drop-shadow-2xl object-contain rounded-md bg-transparent"
-          alt="lightbox image"
-        >
-        <p class="caption text-white text-shadow-lg empty:hidden"></p>
+    <dialog>
+      <button type="button" class="close-btn" aria-label="close lightbox">
+        <img src="{{ 'x' |> icon('iconify', 'lucide') }}" inline>
+      </button>
+      <div class="frame">
+        <img src="data:,," alt="lightbox image">
+        <div class="meta">
+          <p class="caption"></p>
+          <span class="hint">esc / click to close</span>
+        </div>
       </div>
     </dialog>
   </template>

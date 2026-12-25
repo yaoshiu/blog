@@ -8,79 +8,46 @@ jsonLd:
 
 {{ set posts = search.pages("url^=/posts/ url!=/posts/", "date=desc") }}
 
-<div data-surface="flood" data-route="posts"
-  class="w-full flex-1 flex flex-col">
-  <section
-    class="
-      px-6 md:px-10 py-10 md:py-14
-      flex flex-col sm:flex-row sm:items-end justify-between gap-4
-      border-b-2 border-flood-strong
-    "
-  >
-    <h1
-      class="
-        font-black uppercase leading-[0.85] tracking-[-0.055em]
-        text-[clamp(3.4rem,10vw,6.8rem)]
-      "
-    >
-      /Posts
-    </h1>
-    <span
-      class="font-mono text-xs uppercase tracking-widest text-flood-muted tabular-nums">
+<div data-surface="flood" data-route="posts" class="page-shell">
+  <section class="archive-hero">
+    <h1 class="archive-title">/Posts</h1>
+    <span class="archive-count">
       {{ String(posts.length).padStart(2, "0") }} entries
     </span>
   </section>
 
-  <section class="flex-1">
+  <section class="archive-list">
     <ul>
       {{ set postNum = posts.length }}
       {{ for post of posts }}
-        <li class="border-b border-flood-line">
-          <a
-            href="{{ post.url }}"
-            class="
-              group grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline
-              px-6 md:px-10 py-7 md:py-8
-              hover:bg-flood-signal hover:text-flood-signal-fg
-              transition-colors duration-75
-            "
-          >
-            <div class="md:col-span-2 flex md:flex-col gap-3 md:gap-1.5 items-baseline">
-              <span
-                class="
-                  text-3xl font-black leading-none tabular-nums
-                  text-flood-strong group-hover:text-flood-signal-fg
-                "
-              >
+        <li>
+          <a href="{{ post.url }}" class="archive-row">
+            <div class="archive-row-index">
+              <span class="archive-row-num">
                 {{ String(postNum).padStart(2, "0") }}
               </span>
               <span
-                class="font-mono text-xs tabular-nums text-flood-muted group-hover:text-flood-signal-fg"
+                class="archive-row-date"
                 style="view-transition-name: post-date-{{ post.basename }}"
               >
                 {{ post.date |> date("yyyy-MM-dd") }}
               </span>
             </div>
 
-            <div class="md:col-span-8 space-y-2">
+            <div class="archive-row-main">
               <h2
-                class="text-2xl md:text-4xl font-black tracking-tight leading-[1.1]"
+                class="archive-row-title"
                 style="view-transition-name: post-title-{{ post.basename }}"
               >
                 {{ post.title }}
               </h2>
               {{ if post.description }}
-                <p class="text-sm leading-relaxed text-flood-muted group-hover:text-flood-signal-fg">
-                  {{ post.description }}
-                </p>
+                <p class="archive-row-desc">{{ post.description }}</p>
               {{ /if }}
             </div>
 
             <div
-              class="
-                md:col-span-2 md:text-right font-mono text-xs tabular-nums
-                text-flood-muted group-hover:text-flood-signal-fg
-              "
+              class="archive-row-stats"
               style="view-transition-name: post-reading-info-{{ post.basename }}"
             >
               <div>{{ post.readingInfo.minutes }} mins read</div>

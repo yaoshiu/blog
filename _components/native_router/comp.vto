@@ -1,5 +1,12 @@
 <native-router>
   <template shadowrootmode="open">
+    <style>
+      :host {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+    </style>
     <slot></slot>
   </template>
   {{ content }}
